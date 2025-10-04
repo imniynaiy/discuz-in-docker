@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  discuz:
+    image: discuz:v3
+    container_name: discuz-main
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      # 将Discuz数据存储到本地
+      - ./data:/usr/share/nginx/html/data
+      # 如果需要映射其他目录，可以添加更多映射
+      # - ./config:/usr/share/nginx/html/config
+      # - ./upload:/usr/share/nginx/html/upload
+      # - ./logs:/var/log/nginx
